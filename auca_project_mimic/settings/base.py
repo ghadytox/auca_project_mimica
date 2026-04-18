@@ -149,6 +149,12 @@ USE_I18N = True
 USE_TZ = True
 
 
+# CUSTOM USER MODEL
+AUTH_USER_MODEL = 'accounts.User'
+
+AUTHENTICATION_BACKENDS = ['apps.accounts.backends.EmailBackend']
+
+
 # STATIC FILES
 
 STATIC_URL = '/static/'

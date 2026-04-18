@@ -18,23 +18,27 @@
 
         <img class="logo" src="https://res.cloudinary.com/dhqrnqcwa/image/upload/v1775858116/static/img/static/img/10001.png" alt="AUCA Logo">
 
-        <form method="POST">
+        <form method="POST" autocomplete="off">
             {% csrf_token %}
 
             <h3 class="log">Login</h3>
             <p class="welcome">Welcome! Please enter your details.</p>
 
-            {% if error %}
-            <p style="color:red; text-align:center; margin-bottom:10px;">{{ error }}</p>
+            {% if messages %}
+                {% for message in messages %}
+                <div style="background:#fdf0ef;border:1px solid #e8a49a;color:#c0392b;border-radius:4px;padding:8px 12px;font-size:0.85rem;margin-bottom:10px;text-align:center;">
+                    {{ message }}
+                </div>
+                {% endfor %}
             {% endif %}
 
             <label for="email">Enter your Email or ID</label>
             <input id="email" name="email" class="carre" type="text"
-                   placeholder="Enter your Email or ID" required>
+                   placeholder="Enter your Email or ID" autocomplete="off" required>
 
             <label for="password">Password</label>
             <input id="password" name="password" class="carre" type="password"
-                   placeholder="Type your Password" required>
+                   placeholder="Type your Password" autocomplete="new-password" required>
 
             <a href="{% url 'forgot_password' %}" class="forgot-password">Forgot Password?</a>
 
