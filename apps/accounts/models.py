@@ -29,10 +29,11 @@ class User(AbstractUser):
         (STAFF,    'Staff'),
     ]
 
-    username   = None
-    email      = models.EmailField(unique=True)
-    student_id = models.CharField(max_length=20, unique=True, blank=True, null=True)
-    role       = models.CharField(max_length=10, choices=ROLE_CHOICES, default=STUDENT)
+    username        = None
+    email           = models.EmailField(unique=True)
+    student_id      = models.CharField(max_length=20, unique=True, blank=True, null=True)
+    role            = models.CharField(max_length=10, choices=ROLE_CHOICES, default=STUDENT)
+    profile_picture = models.ImageField(upload_to='profile_pictures/', blank=True, null=True)
 
     objects = UserManager()
 

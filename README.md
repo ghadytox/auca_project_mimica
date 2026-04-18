@@ -4,6 +4,14 @@ A Django-based web application that mimics the AUCA (Adventist University of Cen
 
 ---
 
+## Contributor
+
+| Name | Student ID | Task |
+|------|------------|------|
+| Tuyishime Sabato Gad | 26717 | Built the User Profile Page — added `profile_picture` field to the User model, created `ProfileForm`, implemented `profile_view`, added `/profile/` URL route, designed the profile template with avatar, role badge, and editable form, integrated profile picture upload to Cloudinary, and updated the dashboard navbar to link to the profile page with real user initials/photo |
+
+---
+
 ## Table of Contents
 
 - [Demo Credentials](#demo-credentials)
@@ -14,6 +22,7 @@ A Django-based web application that mimics the AUCA (Adventist University of Cen
   - [Dashboard — Initial Version](#2-dashboard--initial-version)
   - [Dashboard — Redesign Iterations](#3-dashboard--redesign-iterations)
   - [Final Dashboard](#4-final-dashboard)
+  - [User Profile Page](#5-user-profile-page)
 - [Project Structure](#project-structure)
 - [URL Routes](#url-routes)
 - [Tech Stack](#tech-stack)
@@ -215,6 +224,41 @@ The final dashboard is a full creative redesign with the following structure:
 
 ---
 
+### 5. User Profile Page
+
+A fully functional profile page (`accounts/templates/accounts/profile.html`) accessible from the dashboard navbar.
+
+**Model changes (`accounts/models.py`):**
+- Added `profile_picture = ImageField(upload_to='profile_pictures/')` to the existing `User` model
+- The `role` field (student/staff/lecturer) was already present on the model
+- Migration `0003_user_profile_picture.py` created and applied
+
+**Form (`accounts/forms.py`):**
+- Added `ProfileForm` — a `ModelForm` for `first_name`, `last_name`, `email`, and `profile_picture`
+
+**View (`accounts/views.py`):**
+- Added `profile_view` — login required, handles GET (render form) and POST (save + redirect with success message)
+- Profile picture uploads go directly to Cloudinary via `DEFAULT_FILE_STORAGE`
+
+**URL (`accounts/urls.py`):**
+- Added `/profile/` route mapped to `profile_view`, named `profile`
+
+**Profile page features:**
+- Header section with gradient background showing avatar (photo or initials fallback), full name, email, student ID, and role badge
+- Edit form: first name, last name, email (editable), role (read-only display), profile picture upload
+- Success message shown after saving
+- "← Dashboard" back button in navbar
+- Fully responsive layout
+
+**Dashboard navbar update:**
+- "My Profile" button now links to `/profile/` instead of `#`
+- Avatar in navbar shows the user's profile picture if set, otherwise shows real initials from the database
+
+**Dependencies added:**
+- `Pillow` added to `requirements.txt` (required for `ImageField`)
+
+---
+
 ## Project Structure
 
 ```
@@ -231,6 +275,7 @@ auca_project_mimic/
 │   │   │       ├── dashboard.html
 │   │   │       ├── forgot_password.html
 │   │   │       ├── login.html
+│   │   │       ├── profile.html
 │   │   │       └── signup.html
 │   │   ├── urls.py
 │   │   └── views.py
@@ -330,7 +375,8 @@ auca_project_mimic/
 | URL | View | Name | Description |
 |-----|------|------|-------------|
 | `/` | `login_view` | `login` | Login page |
-| `/dashboard/` | `dashboard_view` | `dashboard` | Student dashboard (session required) |
+| `/dashboard/` | `dashboard_view` | `dashboard` | Student dashboard (login required) |
+| `/profile/` | `profile_view` | `profile` | User profile view & edit (login required) |
 | `/logout/` | `logout_view` | `logout` | Clears session, redirects to login |
 | `/admin/` | Django admin | — | Django admin panel |
 
@@ -348,6 +394,7 @@ auca_project_mimic/
 | Frontend | HTML5, CSS3 (no external libraries) |
 | Session | Django built-in session framework |
 | Static files | Django `{% static %}` template tag, Cloudinary for media |
+| Image processing | Pillow |
 
 ---
 
@@ -355,18 +402,21 @@ auca_project_mimic/
 
 - No JavaScript frameworks or CSS libraries (Bootstrap, Tailwind, etc.) are used — the entire UI is pure HTML and CSS
 - All dashboard data (courses, grades, finances, announcements) is currently static sample data hardcoded in the template
-- Authentication uses a simple in-memory dictionary — no Django `User` model or database authentication is implemented yet
-- The "My Profile", "Download Transcript", and "Pay Now" buttons link to `#` as placeholders for future implementation
+- Authentication uses Django's built-in `AbstractUser` model with email as the username field
+- The "My Profile" button in the navbar links to the fully functional `/profile/` page
+- The "Download Transcript" and "Pay Now" buttons still link to `#` as placeholders for future implementation
+- Profile pictures are uploaded directly to Cloudinary via `DEFAULT_FILE_STORAGE`
 - Cloudinary is integrated for media storage; local media directories (media/, static/uploads/, static/signupimgs/) have been uploaded and removed
 - Favicon is served via Cloudinary URLs in templates
 - Machine learning models are stored in `ml_models/` directory (answer_evaluator.pkl, vectorizer.pkl) for AI evaluation features
 
 ---
 
-## Planned 
-- Backend
-- Autentication / Authorization
-- AI/ML solution
-- Advanced Dashbord
+## Planned
+- Full backend for courses, grades, and finances (replace static data)
+- AI/ML assessment evaluation
+- Advanced dashboard with real-time data
+- Password change from profile page
+- Email notifications
 
-*Last updated: April 11, 2026*
+*Last updated: April 18, 2026*

@@ -388,8 +388,14 @@
         <span>AUCA Portal</span>
     </div>
     <div class="navbar-right">
-        <a href="#" class="nav-profile-btn">
-            <div class="nav-avatar">JV</div>
+        <a href="{% url 'profile' %}" class="nav-profile-btn">
+            <div class="nav-avatar">
+                {% if user.profile_picture %}
+                    <img src="{{ user.profile_picture.url }}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">
+                {% else %}
+                    {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+                {% endif %}
+            </div>
             My Profile
         </a>
         <a href="{% url 'logout' %}" class="nav-signout">Sign out</a>
